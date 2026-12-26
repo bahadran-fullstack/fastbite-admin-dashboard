@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="منوی کامل" page="menu">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex items-end justify-between gap-3 flex-wrap">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-ink">منوی کامل فست‌بایت</h1>
+        <p class="text-sm text-muted mt-2">انتخاب کنید، به سبد اضافه کنید و سفارش بدهید</p>
+      </div>
+      <div class="relative">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-1/2 -translate-y-1/2 start-3 text-muted/60 pointer-events-none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="menu-q" placeholder="جست‌وجو در منو…" class="input !w-56 sm:!w-72 !ps-9 !rounded-full" aria-label="جست‌وجو در منو" />
+      </div>
+    </div>
+    <div id="menu-chips" class="flex gap-2 mt-6 overflow-x-auto pb-2 -mx-1 px-1"></div>
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-6"></div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { u } from '../lib/urls';
+
+interface Props { title: string; page: string; description?: string }
+const { title, page, description = 'فست‌بایت — فست‌فود دست‌ساز با ارسال ۳۰ دقیقه‌ای. برگر ذغالی، پیتزا و کمبوهای ویژه.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="fa" dir="rtl" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | فست‌بایت</title>
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <meta name="description" content={description} />
+  </head>
+  <body class="bg-cream" data-site-page={page}>
+    <!-- هدر سایت -->
+    <header class="sticky top-0 z-40 h-16 bg-white/90 backdrop-blur border-b border-line/80">
+      <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center gap-4">
+        <a href={u('/site/')} class="flex items-center gap-2.5 shrink-0">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-700 text-gold-400">
+            <Icon name="utensils" class="w-5 h-5" />
+          </span>
+          <span class="font-extrabold text-lg text-ink">فست‌بایت</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="منوی سایت">
+          <a class="px-3 h-9 inline-flex items-center rounded-full text-muted hover:text-brand-600 hover:bg-brand-50/60 transition-colors" href={u('/site/#menu-preview')}>منو</a>
+          <a class="px-3 h-9 inline-flex items-center rounded-full text-muted hover:text-brand-600 hover:bg-brand-50/60 transition-colors" href={u('/site/#about')}>درباره ما</a>
+          <a class="px-3 h-9 inline-flex items-center rounded-full text-muted hover:text-brand-600 hover:bg-brand-50/60 transition-colors" href={u('/site/#reviews')}>نظرات</a>
+          <a class="px-3 h-9 inline-flex items-center rounded-full text-muted hover:text-brand-600 hover:bg-brand-50/60 transition-colors" href={u('/site/#articles')}>مقالات</a>
+          <a class="px-3 h-9 inline-flex items-center rounded-full text-muted hover:text-brand-600 hover:bg-brand-50/60 transition-colors" href={u('/site/#faq')}>سؤالات متداول</a>
+        </nav>
+        <div class="flex items-center gap-2 mr-auto">
+          <button type="button" id="cart-btn" class="icon-btn relative" aria-label="سبد خرید">
+            <Icon name="orders" class="w-5.5 h-5.5" />
+            <span id="cart-badge" class="absolute -top-0.5 -start-0.5 min-w-5 h-5 px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+          </button>
+          <a href={u('/site/menu/')} class="btn btn-primary btn-sm !h-9">
+            سفارش آنلاین
+          </a>
+          <a href={u('/')} class="hidden sm:inline-flex btn btn-outline btn-sm !h-9" title="پنل مدیریت">
+            <Icon name="dashboard" class="w-4 h-4" /> پنل
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-[70vh]">
+      <slot />
+    </main>
+
+    <!-- فوتر -->
+    <footer class="mt-16 bg-brand-700 text-cream/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gold-400 text-brand-800"><Icon name="utensils" class="w-5 h-5" /></span>
+            <span class="text-white font-extrabold text-lg" id="ft-brand">فست‌بایت</span>
+          </div>
+          <p class="text-sm leading-7">فست‌فود دست‌ساز با گوشت تازه روزانه، نان بریوش اختصاصی و سس‌های خانگی — از ۱۳۹۸ در قلب تهران.</p>
+          <div class="flex gap-2 mt-4" id="ft-social"></div>
+        </div>
+        <div>
+          <h3 class="text-white font-bold mb-4 text-sm">دسترسی سریع</h3>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <a href={u('/site/menu/')} class="hover:text-gold-400 transition-colors">منوی کامل</a>
+            <a href={u('/site/#about')} class="hover:text-gold-400 transition-colors">درباره ما</a>
+            <a href={u('/site/#reviews')} class="hover:text-gold-400 transition-colors">نظرات مشتریان</a>
+            <a href={u('/site/#faq')} class="hover:text-gold-400 transition-colors">سؤالات متداول</a>
+            <a href={u('/')} class="hover:text-gold-400 transition-colors">پنل مدیریت</a>
+            <a href={u('/site/#articles')} class="hover:text-gold-400 transition-colors">مقالات</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-white font-bold mb-4 text-sm">تماس با ما</h3>
+          <ul class="space-y-2.5 text-sm" id="ft-contact">
+            <li class="flex items-center gap-2"><Icon name="phone" class="w-4 h-4 text-gold-400" /><span id="ft-phone">—</span></li>
+            <li class="flex items-start gap-2"><Icon name="mapPin" class="w-4 h-4 text-gold-400 mt-0.5" /><span id="ft-address">—</span></li>
+            <li class="flex items-center gap-2"><Icon name="clock" class="w-4 h-4 text-gold-400" /><span id="ft-hours">—</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-4 text-center text-xs text-cream/50">© فست‌بایت — نمونه‌کار Frontend · ساخته‌شده با Astro و Three.js</div>
+    </footer>
+
+    <!-- کشوی سبد خرید -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-[60]">
+      <div class="absolute inset-0 bg-ink/45 backdrop-blur-[2px]" data-cart-close></div>
+      <aside class="absolute inset-y-0 left-0 w-full max-w-sm bg-white shadow-pop flex flex-col translate-x-[-24px] opacity-0 transition-all duration-200" id="cart-panel" role="dialog" aria-label="سبد خرید">
+        <div class="flex items-center justify-between px-5 h-16 border-b border-line">
+          <h2 class="font-bold text-ink flex items-center gap-2"><Icon name="orders" class="w-5 h-5 text-brand-600" /> سبد سفارش</h2>
+          <button type="button" class="icon-btn" data-cart-close aria-label="بستن"><Icon name="x" class="w-5 h-5" /></button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        <div class="border-t border-line p-5 space-y-3" id="cart-footer"></div>
+      </aside>
+    </div>
+    <!-- مودال پیش‌نمایش مقاله -->
+    <div id="site-modal-root"></div>
+    <script>
+      import '../scripts/site/main';
+    </script>
+  </body>
+</html>

@@ -13,7 +13,8 @@
   "dependencies": {
     "astro": "^5.14.0",
     "chart.js": "^4.4.9",
-    "lucide-static": "^0.545.0"
+    "lucide-static": "^0.545.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

@@ -69,7 +69,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               ورود سریع به‌عنوان مدیر کل
             </button>
 
-            <div class="mt-6 rounded-xl bg-cream p-4 text-xs text-muted leading-6">
+            <a href={u('/site/')} class="btn btn-ghost w-full mt-3 !text-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              مشاهده سایت رستوران
+            </a>
+
+            <div class="mt-5 rounded-xl bg-cream p-4 text-xs text-muted leading-6">
               <span class="font-bold text-ink">حساب‌های نمایشی:</span><br />
               مدیر کل: <code dir="ltr">admin</code> · مدیر محتوا: <code dir="ltr">sara</code> · مدیر فروش: <code dir="ltr">reza</code><br />
               احراز هویت فقط نمایشی است و امنیت واقعی سمت سرور ندارد.
