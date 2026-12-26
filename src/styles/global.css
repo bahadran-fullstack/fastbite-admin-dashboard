@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ---------- فونت وزیرمتن (محلی) ---------- */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../assets/fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- Design System (برگرفته از تصاویر مرجع: قرمز برند + کرم گرم + اکسنت کهربایی) ---------- */
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-brand-50: #fdf1ef;
+  --color-brand-100: #fbe1dd;
+  --color-brand-200: #f6c0b9;
+  --color-brand-300: #ee948a;
+  --color-brand-400: #e25a50;
+  --color-brand-500: #c92823;
+  --color-brand-600: #b4151b;
+  --color-brand-700: #8c1210;
+  --color-brand-800: #711009;
+  --color-brand-900: #5c100b;
+
+  --color-gold-100: #fdf4d8;
+  --color-gold-200: #fae7a8;
+  --color-gold-300: #f7cf55;
+  --color-gold-400: #f2b705;
+  --color-gold-500: #dfa600;
+  --color-gold-600: #c49404;
+
+  --color-cream: #faf3ea;
+  --color-cream-100: #f4eadb;
+  --color-line: #efe5d6;
+  --color-ink: #241c15;
+  --color-muted: #6f6355;
+
+  --shadow-card: 0 1px 2px rgba(93, 49, 21, 0.05), 0 10px 28px -14px rgba(93, 49, 21, 0.14);
+  --shadow-pop: 0 4px 10px rgba(93, 49, 21, 0.08), 0 24px 60px -20px rgba(93, 49, 21, 0.28);
+}
+
+html {
+  scrollbar-color: #d9c9b2 transparent;
+}
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-brand-100); }
+svg { flex-shrink: 0; }
+
+/* ---------- دکمه‌ها ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer select-none;
+  }
+  .btn:disabled { @apply opacity-50 pointer-events-none; }
+  .btn-primary { @apply bg-brand-600 text-white shadow-sm hover:bg-brand-500 hover:shadow-md active:scale-[.98]; }
+  .btn-dark { @apply bg-ink text-cream hover:bg-brand-700 hover:text-white; }
+  .btn-gold { @apply bg-gold-400 text-ink hover:bg-gold-300 active:scale-[.98]; }
+  .btn-outline { @apply bg-white border border-line text-ink hover:border-brand-300 hover:text-brand-600 hover:bg-brand-50/50; }
+  .btn-ghost { @apply text-muted hover:bg-cream-100 hover:text-ink; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-500; }
+  .btn-sm { @apply h-8 px-3 text-xs gap-1.5; }
+  .btn-lg { @apply h-11 px-6 text-base; }
+  .icon-btn {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-full text-muted transition-colors cursor-pointer hover:bg-cream-100 hover:text-brand-600;
+  }
+
+  /* ---------- کارت‌ها ---------- */
+  .card {
+    @apply bg-white rounded-2xl border border-line/70 shadow-card;
+  }
+  .card-pad { @apply p-5 sm:p-6; }
+  .kpi-icon {
+    @apply inline-flex items-center justify-center w-11 h-11 rounded-xl shrink-0;
+  }
+
+  /* ---------- فرم‌ها ---------- */
+  .label { @apply block text-xs font-medium text-muted mb-1.5; }
+  .input {
+    @apply w-full h-10 rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-all
+           focus:border-brand-400 focus:ring-4 focus:ring-brand-100/60;
+  }
+  .input:disabled { @apply bg-cream-100/60 text-muted cursor-not-allowed; }
+  textarea.input { @apply h-auto py-2.5 leading-6 min-h-24; }
+  select.input {
+    @apply appearance-none bg-no-repeat cursor-pointer;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f6355' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: left 0.9rem center;
+    padding-left: 2.4rem;
+  }
+  .input-error { @apply border-red-400 ring-4 ring-red-100/70; }
+  .form-error { @apply text-xs text-red-600 mt-1 flex items-center gap-1; }
+  .checkbox { @apply w-4.5 h-4.5 rounded-md border-line accent-brand-600 cursor-pointer; }
+
+  /* سوییچ فعال/غیرفعال */
+  .switch {
+    @apply relative inline-block w-10 h-6 rounded-full bg-cream-100 border border-line cursor-pointer transition-colors duration-200 align-middle;
+  }
+  .switch::after {
+    content: "";
+    @apply absolute top-1/2 -translate-y-1/2 right-1 w-4 h-4 rounded-full bg-white shadow transition-all duration-200;
+  }
+  .switch.on { @apply bg-brand-600 border-brand-600; }
+  .switch.on::after { @apply translate-x-[-1rem]; }
+
+  /* ---------- نشان‌ها و چیپ‌ها ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 h-6 text-[11px] font-medium leading-none;
+  }
+  .badge-green { @apply bg-emerald-50 text-emerald-700 border border-emerald-200; }
+  .badge-red { @apply bg-red-50 text-red-700 border border-red-200; }
+  .badge-amber { @apply bg-gold-100 text-yellow-800 border border-gold-200; }
+  .badge-blue { @apply bg-sky-50 text-sky-700 border border-sky-200; }
+  .badge-gray { @apply bg-cream-100 text-muted border border-line; }
+  .badge-violet { @apply bg-violet-50 text-violet-700 border border-violet-200; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-medium border border-line bg-white text-muted cursor-pointer transition-all hover:border-brand-300 hover:text-brand-600;
+  }
+  .chip.active { @apply bg-brand-600 border-brand-600 text-white shadow-sm; }
+
+  /* ---------- جدول‌ها ---------- */
+  .tbl-wrap { @apply overflow-x-auto -mx-1 px-1; }
+  .tbl { @apply w-full min-w-max border-separate border-spacing-0 text-sm; }
+  .tbl thead th {
+    @apply text-start text-xs font-semibold text-muted bg-cream/70 px-4 py-3 first:rounded-tr-xl last:rounded-tl-xl whitespace-nowrap;
+  }
+  .tbl tbody td { @apply px-4 py-3 border-b border-line/80 align-middle; }
+  .tbl tbody tr { @apply transition-colors hover:bg-brand-50/40 cursor-default; }
+  .tbl tbody tr:last-child td { @apply border-b-0; }
+  .tbl .row-actions { @apply flex items-center gap-1 justify-end; }
+
+  /* ---------- سایدبار ---------- */
+  .side-link {
+    @apply flex items-center gap-3 px-3.5 h-10.5 rounded-xl text-sm font-medium text-cream/75 transition-all cursor-pointer
+           hover:bg-white/10 hover:text-white relative;
+  }
+  .side-link.active { @apply bg-white/14 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.08)]; }
+  .side-link.active::before {
+    content: "";
+    @apply absolute -right-3 top-1/2 -translate-y-1/2 w-1.5 h-6 rounded-full bg-gold-400;
+  }
+  .side-group { @apply px-4 pt-5 pb-1.5 text-[11px] font-semibold tracking-wide text-cream/45; }
+  .side-badge { @apply mr-auto inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full text-[11px] font-bold; }
+
+  /* ---------- مودال ---------- */
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-[3px] opacity-0 transition-opacity duration-200 overflow-y-auto;
+  }
+  .modal-backdrop.open { @apply opacity-100; }
+  .modal-panel {
+    @apply relative bg-white w-full rounded-2xl shadow-pop my-4
+           scale-[.96] translate-y-2 opacity-0 transition-all duration-200;
+  }
+  .modal-backdrop.open .modal-panel { @apply scale-100 translate-y-0 opacity-100; }
+  .modal-head { @apply flex items-center justify-between gap-4 px-6 py-4 border-b border-line; }
+  .modal-title { @apply text-base font-bold text-ink flex items-center gap-2.5; }
+  .modal-body { @apply px-6 py-5 max-h-[70vh] overflow-y-auto; }
+  .modal-foot { @apply flex items-center justify-end gap-2.5 px-6 py-4 border-t border-line bg-cream/50 rounded-b-2xl; }
+
+  /* ---------- توست ---------- */
+  .toast-item {
+    @apply flex items-center gap-3 w-full sm:w-80 bg-white rounded-xl shadow-pop border border-line/70 px-4 py-3 text-sm
+           translate-y-3 opacity-0 transition-all duration-300;
+  }
+  .toast-item.show { @apply translate-y-0 opacity-100; }
+
+  /* ---------- حالت‌ها ---------- */
+  .skeleton { @apply rounded-lg bg-gradient-to-l from-cream-100 via-cream/40 to-cream-100 bg-[length:200%_100%] animate-skel; }
+  .empty-state { @apply flex flex-col items-center justify-center text-center py-12 px-6 text-muted; }
+
+  /* ---------- دراپ‌داون ---------- */
+  .dropdown { @apply relative; }
+  .dropdown-menu {
+    @apply absolute top-[calc(100%+8px)] start-0 z-40 min-w-44 bg-white rounded-xl shadow-pop border border-line/60 py-2
+           opacity-0 invisible -translate-y-1.5 transition-all duration-150;
+  }
+  .dropdown.open .dropdown-menu { @apply opacity-100 visible translate-y-0; }
+  .dropdown-item {
+    @apply flex items-center gap-2.5 px-4 h-10 text-sm text-ink cursor-pointer hover:bg-cream transition-colors w-full;
+  }
+
+  /* ---------- توزیع صفحه ---------- */
+  .page-title { @apply text-xl sm:text-2xl font-bold text-ink; }
+  .page-sub { @apply text-sm text-muted mt-1; }
+  .section-title { @apply text-sm font-bold text-ink flex items-center gap-2; }
+
+  .pagination-btn {
+    @apply inline-flex items-center justify-center min-w-9 h-9 px-2 rounded-lg text-sm font-medium text-muted cursor-pointer hover:bg-cream-100 hover:text-ink transition-colors;
+  }
+  .pagination-btn.active { @apply bg-brand-600 text-white hover:bg-brand-600; }
+
+  .tab-btn { @apply px-4 h-9 rounded-full text-sm font-medium text-muted cursor-pointer transition-all hover:text-ink hover:bg-cream-100; }
+  .tab-btn.active { @apply bg-brand-600 text-white shadow-sm; }
+
+  .media-card { @apply relative rounded-xl border border-line/70 bg-white overflow-hidden transition-all hover:shadow-pop hover:border-brand-200 cursor-pointer; }
+  .media-thumb { @apply w-full aspect-square object-cover bg-cream-100; }
+
+  .quick-action { @apply flex items-center gap-3 p-3.5 rounded-xl border border-line/70 bg-white hover:border-brand-300 hover:bg-brand-50/30 transition-all cursor-pointer text-sm font-medium; }
+}
+
+/* ---------- انیمیشن‌ها ---------- */
+@keyframes skel { 0% {background-position: 200% 0;} 100% {background-position: -200% 0;} }
+@utility animate-skel { animation: skel 1.4s ease-in-out infinite; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .35s ease both; }
+@keyframes popIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.pop-in { animation: popIn .18s ease both; }
+
+/* ---------- اسکرول‌بار ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d9c9b2; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #c4b097; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- چاپ رسید سفارش ---------- */
+@media print {
+  body * { visibility: hidden !important; }
+  #print-area, #print-area * { visibility: visible !important; }
+  #print-area {
+    position: absolute; inset-inline-start: 0; top: 0; width: 100%;
+    padding: 16px; background: #fff; color: #000;
+  }
+  @page { size: A6; margin: 8mm; }
+}

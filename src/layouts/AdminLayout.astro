@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import Header from '../components/Header.astro';
+import { u } from '../lib/urls';
+
+interface Props { title: string; page: string; nav: string; breadcrumb?: { label: string; href?: string }[] }
+const { title, page, nav, breadcrumb = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="fa" dir="rtl" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | فست‌بایت ادوین</title>
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <meta name="description" content="پنل مدیریت فست‌فود فست‌بایت — نمونه‌کار حرفه‌ای Frontend" />
+  </head>
+  <body class="min-h-screen" data-page={page} data-nav={nav}>
+    <div class="flex min-h-screen">
+      <Sidebar />
+      <div class="flex-1 min-w-0 flex flex-col">
+        <Header breadcrumb={breadcrumb} />
+        <main class="flex-1 p-4 sm:p-6 space-y-6 fade-up">
+          <slot />
+        </main>
+      </div>
+    </div>
+    <div id="side-backdrop" class="fixed inset-0 bg-ink/40 backdrop-blur-[2px] z-40 hidden"></div>
+    <script>
+      import '../scripts/client/app';
+    </script>
+  </body>
+</html>

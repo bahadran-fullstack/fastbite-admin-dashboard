@@ -1,0 +1,10 @@
+---
+import { icons } from '../lib/icons';
+
+interface Props { name: string; class?: string; }
+const { name, class: cls = '' } = Astro.props;
+let svg = icons[name] ?? '';
+if (!svg) svg = icons['info'];
+if (cls) svg = svg.replace('<svg ', `<svg class="${cls}" `);
+---
+<Fragment set:html={svg} />

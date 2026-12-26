@@ -1,0 +1,22 @@
+---
+import '../styles/global.css';
+import { u } from '../lib/urls';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="fa" dir="rtl" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>صفحه پیدا نشد | فست‌بایت ادوین</title>
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+  </head>
+  <body class="min-h-screen bg-cream flex items-center justify-center p-6">
+    <div class="card card-pad max-w-md text-center py-10">
+      <div class="text-6xl font-extrabold text-brand-600 mb-3">۴۰۴</div>
+      <h1 class="text-lg font-bold text-ink mb-2">صفحه موردنظر پیدا نشد</h1>
+      <p class="text-sm text-muted leading-7 mb-6">آدرس واردشده در پنل فست‌بایت وجود ندارد یا جابه‌جا شده است.</p>
+      <a href={u('/')} class="btn btn-primary">بازگشت به داشبورد</a>
+    </div>
+  </body>
+</html>
