@@ -6,14 +6,13 @@ import { money, faNum, esc, fmtDate } from '../client/core/utils';
 import { asset } from '../client/core/utils';
 import { hydrateImages } from '../client/core/images';
 import { openModal } from '../client/core/ui';
-import { initHero3D } from './hero3d';
+import { initScene3D } from './scene3d';
 import { addToCart, priceOf } from './cart';
 
 export function init(): void {
   ensureSeed(seed);
   fillFooter();
-  fillFooter();
-  renderHero();
+  renderScene();
   renderBanners();
   renderCategories();
   renderFeatured();
@@ -23,10 +22,11 @@ export function init(): void {
   renderFaq();
 }
 
-/* ---------- Hero ---------- */
-function renderHero(): void {
-  const box = document.getElementById('hero-3d');
-  if (box) initHero3D(box);
+/* ---------- صحنه سه‌بعدی اسکرول‌محور ---------- */
+function renderScene(): void {
+  const root = document.getElementById('scene3d');
+  const track = document.getElementById('stage');
+  if (root && track) initScene3D(root, track);
 }
 
 /* ---------- بنرهای اسلایدر (از پنل) ---------- */
@@ -182,7 +182,7 @@ function renderArticles(): void {
     <article class="card overflow-hidden group cursor-pointer" data-article="${a.id}">
       <img src="${esc(a.image)}" alt="${esc(a.title)}" width="800" height="450" loading="lazy" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.03] transition-transform duration-500 bg-cream-100" />
       <div class="p-5">
-        <div class="flex items-center gap-2 text-[11px] text-muted mb-2"><span class="badge badge-blue">${esc(a.category)}</span><span>${fmtDate(a.publishAt)}</span></div>
+        <div class="flex items-center gap-2 text-[11px] text-muted mb-2"><span class="badge badge-blue">${esc(a.category)}</span><span>${fmtDate(a.publishAt ?? undefined)}</span></div>
         <h3 class="font-bold text-ink leading-7 group-hover:text-brand-600 transition-colors">${esc(a.title)}</h3>
         <p class="text-xs text-muted leading-6 mt-2 line-clamp-2">${esc(a.excerpt)}</p>
       </div>
